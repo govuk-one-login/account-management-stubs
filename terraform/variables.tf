@@ -22,8 +22,8 @@ variable "environment" {
   type        = string
   description = "The environment name"
   validation {
-    condition     = contains(["dev", "build"], var.environment)
-    error_message = "Valid values for var: environment are: dev, build"
+    condition     = contains(["dev", "build", "demo"], var.environment)
+    error_message = "Valid values for var: environment are: dev, build, demo"
   }
 }
 
@@ -40,5 +40,61 @@ variable "pipelineSigningProfileVersionArn" {
 }
 
 variable "pipelineSlackNotificationType" {
+  type = string
+}
+
+variable "pipelineGitHubRepositoryName" {
+  type = string
+}
+
+variable "pipelineOneLoginRepositoryName" {
+  type    = string
+  default = null
+}
+
+variable "pipelineParallelTestComputeType" {
+  type    = string
+  default = null
+}
+
+variable "pipelineParallelTestCoverageReportFormat" {
+  type    = string
+  default = null
+}
+
+variable "pipelineParallelTestImageRepositoryUri" {
+  type    = string
+  default = null
+}
+
+variable "pipelineParallelTestReportFormat" {
+  type    = string
+  default = null
+}
+
+variable "pipelineParallelTestStackName" {
+  type    = string
+  default = null
+}
+
+variable "pipelineRequireParallelTestContainerSignatureValidation" {
+  type    = string
+  default = null
+}
+
+variable "pipelineRunParallelTestContainerInVPC" {
+  type    = string
+  default = null
+}
+
+variable "pipelineSAMStackName" {
+  type = string
+}
+
+variable "pipelineVpcStackName" {
+  type = string
+}
+
+variable "pipelineStackName" {
   type = string
 }
